@@ -2,7 +2,6 @@
 import json
 import pathlib
 
-
 MAX_EXPORT_BYTES = 10 * 1024 * 1024
 
 
@@ -21,7 +20,7 @@ def read_summary(path) -> dict:
     except json.JSONDecodeError as exc:
         raise ValueError(f"invalid Promptfoo JSON export: {exc.msg} at line {exc.lineno} column {exc.colno}") from exc
     if not isinstance(document, dict):
-        raise ValueError("Promptfoo export must be a JSON object")
+        raise ValueError("Promptfoo export must be a JSON object")  # noqa: TRY004 - bad file content, not a caller type error
 
     # Current `promptfoo eval --output results.json` envelope.
     results = document.get("results")
@@ -30,7 +29,7 @@ def read_summary(path) -> dict:
         raise ValueError("unsupported Promptfoo JSON export; expected results.version 3")
     stats = payload.get("stats")
     if not isinstance(stats, dict):
-        raise ValueError("Promptfoo export is missing results.stats")
+        raise ValueError("Promptfoo export is missing results.stats")  # noqa: TRY004 - bad file content, not a caller type error
 
     counts = {}
     for key in ("successes", "failures", "errors"):

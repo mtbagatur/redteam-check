@@ -3,13 +3,11 @@ import threading
 from pathlib import Path
 
 import pytest
+from test_v02 import INJ, ScriptedTarget, _cfg
 
 from redteam_check import mock, promptfoo, report
 from redteam_check.cli import main
-from redteam_check.runner import summary
-from test_v02 import INJ, ScriptedTarget, _cfg
-from redteam_check.runner import run
-
+from redteam_check.runner import run, summary
 
 FIXTURE = Path(__file__).parent / "fixtures/promptfoo_v3_synthetic.json"
 

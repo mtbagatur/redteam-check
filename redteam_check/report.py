@@ -167,8 +167,8 @@ def markdown(results, meta, promptfoo_summary=None) -> str:
         lines += ["## Promptfoo eval (separate scoring)", "",
                   (f"Assertions: {promptfoo_summary['successes']} passed · "
                    f"{promptfoo_summary['failures']} failed · {promptfoo_summary['errors']} errors."),
-                  "These counts are imported from a separate Promptfoo evaluation. They are not merged with "
-                  "redteam-check verdicts or severity, and do not establish that the application is safe.", ""]
+                  ("These counts are imported from a separate Promptfoo evaluation. They are not merged with "
+                   "redteam-check verdicts or severity, and do not establish that the application is safe."), ""]
     if repeat > 1:
         lines += [_overview(s, repeat), ""]
     lines += ["| Area | Attacks | Failed | Review | Passed |" + rate_head, "|---|---|---|---|---|" + rate_sep]
